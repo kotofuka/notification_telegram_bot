@@ -11,11 +11,9 @@
 
 ```bash
 # 1. Скачай проект
-git clone <репо>
-cd telegram-bot-monitor
+git clone https://github.com/kotofuka/notification_telegram_bot.git
 
 # 2. Создай конфиг
-mkdir env_config
 cp env_config/.env.example env_config/.env
 
 # 3. Заполни env_config/.env своими данными

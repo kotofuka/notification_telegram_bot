@@ -1,5 +1,5 @@
 from pyrogram import Client
-from config.settings import API_ID, API_HASH, BOT_TOKEN
+from config.settings import API_ID, API_HASH, BOT_TOKEN, DISCUSSION_GROUP_ID
 from handlers import register_message_handlers
 import asyncio
 import signal
@@ -15,6 +15,7 @@ async def main():
         workdir="sessions"
     )
     
+    
     # инициализируем все обработчики
     register_message_handlers(app)
     
@@ -27,6 +28,13 @@ async def main():
     signal.signal(signal.SIGINT, signal_handler)
         
     async with app:
+        try:
+            chat = await app.get_chat(DISCUSSION_GROUP_ID)
+            print(f"✅ Успешно подключен к чату: {chat.title}")
+        except Exception as e:
+            print(f"❌ Ошибка подключения к чату {DISCUSSION_GROUP_ID}: {e}")
+            return
+        
         print(f"Бот {app.name} запущен и слушает события...")
         print("Нажмите Ctrl+C для остановки...")
         await stop_event.wait()
